@@ -1,9 +1,12 @@
 <script lang="ts">
     let backendMessage = $state("")
 
+    const apiUrl = import.meta.env.VITE_BACKEND_URL;
+
     async function onClick() {
         try {
-            const resp = await fetch("http://localhost:3000/")
+            console.log("backend url:", apiUrl);
+            const resp = await fetch(`${apiUrl}/`)
             const data = await resp.text()
             backendMessage = data
         } catch {
