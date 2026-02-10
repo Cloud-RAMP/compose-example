@@ -1,9 +1,11 @@
-FROM golang:1.20
+FROM golang:1.25
 
 WORKDIR /app
 
 COPY . .
 
+RUN go build -o app main.go
+
 EXPOSE 3000
 
-RUN go run main.go
+CMD ["./app"]
